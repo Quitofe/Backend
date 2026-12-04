@@ -9,6 +9,10 @@ import { InjectRepository } from '@nestjs/typeorm/dist/common/typeorm.decorators
 export class ProductoService {
 
   constructor(@InjectRepository(Producto) private readonly productoRepository: Repository<Producto>) {}
+  
+  queryBuilder(alias: string) {
+    return this.productoRepository.createQueryBuilder(alias);
+  }
 
   create(createProductoDto: CreateProductoDto) {
     return this.productoRepository.save(createProductoDto);

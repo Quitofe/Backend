@@ -1,0 +1,16 @@
+### Listar Productos
+GET http://localhost:3000/producto
+
+#### Crear Producto
+POST http://localhost:3000/producto
+Content-Type: application/json
+
+{
+  "nombre": "Mouse",
+  "precio": "120.95",
+  "stock": 12,
+  "categoriaId": 1
+}
+
+### Busqueda por Nombre
+GET http://localhost:3000/producto/back?=page1&q=m&sort=asc
