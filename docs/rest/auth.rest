@@ -1,3 +1,4 @@
+### Registro
 POST http://127.0.0.1:3000/auth/register
 Content-Type: application/json
 
@@ -7,18 +8,34 @@ Content-Type: application/json
     "password": "123456"
 }
 
-### Login
+### Login  (remember: true => el token dura 30 días, false => 24 horas)
 # @name login
 POST http://127.0.0.1:3000/auth/login
 Content-Type: application/json
 
 {
-    "name": "Alan",
     "email": "alan@example.com",
-    "password": "123456"
+    "password": "123456",
+    "remember": true
 }
 
-### users
-### Users
+### Olvidé mi contraseña (el enlace se imprime en la consola del backend si no hay SMTP configurado)
+POST http://127.0.0.1:3000/auth/forgot-password
+Content-Type: application/json
+
+{
+    "email": "alan@example.com"
+}
+
+### Restablecer contraseña (token = el que viene en el enlace del correo)
+POST http://127.0.0.1:3000/auth/reset-password
+Content-Type: application/json
+
+{
+    "token": "PEGA_AQUI_EL_TOKEN",
+    "password": "nuevaClave123"
+}
+
+### Users (ruta protegida)
 GET http://127.0.0.1:3000/users
 Authorization: Bearer {{login.response.body.token}}

@@ -5,16 +5,24 @@ import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from './jwt.strategy';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from '../users/entities/user.entity';
+import { ConfigModule } from '../../config/config.module';
+import { ConfigService } from '../../config/config.service';
+import { MailService } from './mail.service';
 
 @Module({
   imports: [
-    JwtModule.register({
-      secret: 'MI CODIGO SECRETO',
-      signOptions: { expiresIn: '24H' }
+    ConfigModule,
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        secret: config.get('SECRET_JWT'),
+        signOptions: { expiresIn: '24h' },
+      }),
     }),
     TypeOrmModule.forFeature([User])
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy]
+  providers: [AuthService, JwtStrategy, MailService]
 })
 export class AuthModule {}
